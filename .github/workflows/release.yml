@@ -1,0 +1,41 @@
+name: release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.15'
+      - run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.0.0' }
+          "VERSION=$version" >> $env:GITHUB_ENV
+          Set-Content src/version.py "VERSION = `"$version`""
+      - run: pip install -r requirements.txt
+      - run: pyinstaller build/ez-playlist-manager.spec --distpath out --workpath out/work
+      - run: |
+          $iscc = Get-ChildItem "${env:ProgramFiles(x86)}\Inno Setup*\ISCC.exe", "$env:ProgramFiles\Inno Setup*\ISCC.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = Get-ChildItem "${env:ProgramFiles(x86)}\Inno Setup*\ISCC.exe", "$env:ProgramFiles\Inno Setup*\ISCC.exe" | Select-Object -First 1
+          }
+          & $iscc.FullName "/DAppVersion=$env:VERSION" installer\ez-playlist-manager.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v5
+        with:
+          name: EZ-Playlist-Manager-Setup
+          path: out/EZ-Playlist-Manager-Setup-*.exe
+      - if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: gh release create "$GITHUB_REF_NAME" out/EZ-Playlist-Manager-Setup-*.exe --title "EZ-Playlist-Manager $VERSION" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,13 @@
+EZ-Playlist-Manager is Copyright (c) 2026 Peeksxx. See LICENSE.txt for its terms.
+
+It uses software from other projects, which stays under its own licenses.
+
+Qt 6 and PySide6 (Qt for Python), Copyright (C) The Qt Company Ltd. and other contributors, are used under the GNU Lesser General Public License version 3. The license is in LGPL-3.0.txt, and the GNU General Public License it refers to is in GPL-3.0.txt. The libraries are not changed. They are separate files in the _internal\PySide6 and _internal\shiboken6 folders of the installed app, and you may replace them with your own build of the same version. For that purpose you may also change EZ-Playlist-Manager for your own use and reverse engineer it to debug such changes.
+
+The source code of Qt is at https://download.qt.io/archive/qt/ and the source code of PySide6 is at https://download.qt.io/official_releases/QtForPython/pyside6/. The version is in _internal\pyside6_essentials-<version>.dist-info.
+
+Qt contains other open source libraries, among them FreeType, HarfBuzz, libjpeg-turbo, libpng, libtiff, libwebp, PCRE2 and zlib. Their licenses are at https://doc.qt.io/qt-6/licenses-used-in-qt.html. Portions of this software are copyright (c) The FreeType Project (https://www.freetype.org). This software is based in part on the work of the Independent JPEG Group.
+
+Python is Copyright (c) Python Software Foundation. Its license is in Python.txt.
+
+requests, urllib3, certifi, idna, charset-normalizer, keyring, jaraco.classes, jaraco.context, jaraco.functools, more-itertools and pywin32-ctypes are included with their license files in the _internal\*.dist-info folders.
