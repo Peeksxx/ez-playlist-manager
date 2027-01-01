@@ -1040,9 +1040,9 @@ class Window(QMainWindow):
         if not songs[row] or not addable(songs[row]["uri"]):
             return
         if self.library.get(view.songs.key):
-            # While a new order is being saved, Spotify has the song in another row than the one shown.
-            offset = {"uri": songs[row]["uri"]} if view.songs.key in self.pending else {"position": row}
-            self.player.play_songs({"context_uri": f"spotify:playlist:{view.songs.key}", "offset": offset})
+            # Not by row: a phone can play the playlist in an order of its own, where the row is another song.
+            self.player.play_songs({"context_uri": f"spotify:playlist:{view.songs.key}",
+                                    "offset": {"uri": songs[row]["uri"]}})
         else:
             self.player.play_songs({"uris": [song["uri"] for song in songs[row:row + 100]
                                              if song and addable(song["uri"])]})

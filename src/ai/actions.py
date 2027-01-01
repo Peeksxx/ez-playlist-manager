@@ -383,7 +383,9 @@ class Actions:
             target = self._playlist(playlist, change=False)
             body = {"context_uri": f"spotify:playlist:{target['id']}"}
             if song:
-                body["offset"] = {"position": self._rows([song], self.library.songs(target["id"]), target["name"])[0]}
+                # Not by row: a phone can play the playlist in an order of its own, where the row is another song.
+                songs = self.library.songs(target["id"])
+                body["offset"] = {"uri": songs[self._rows([song], songs, target["name"])[0]]["uri"]}
             return body
         return {"uris": [self._catalog([song])[0]["uri"]]} if song else None
 
